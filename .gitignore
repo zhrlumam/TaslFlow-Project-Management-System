@@ -1,0 +1,63 @@
+# Laravel
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Database & Sensitive Files
+/database/*.sqlite
+/database/*.sqlite-journal
+*.sql
+*.dump
+
+# Private/Temporary Files
+/archive/
+check-*.php
+FINAL-FIX-*.php
+*-REPORT.md
+*-SUMMARY.md
+
+# Local Development
+/php85/
+composer.phar
+*.phar
+
+# OS Files
+Thumbs.db
+.DS_Store
+
+# IDE
+/.idea/
+/.vscode/
+/.phpstorm.meta.php
+/_ide_helper.php
+/_ide_helper_models.php
+
+# Build artifacts
+/public/build/
+/public/hot
+npm-debug.log
+yarn-error.log
