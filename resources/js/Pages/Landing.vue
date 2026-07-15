@@ -948,35 +948,217 @@ section {
 }
 
 /* Responsive Adjustments */
+@media (max-width: 1199px) {
+    .step-circle {
+        width: 90px;
+        height: 90px;
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 991px) {
+    .display-3 {
+        font-size: 3rem;
+    }
+    
+    .display-5 {
+        font-size: 2.25rem;
+    }
+    
+    .display-6 {
+        font-size: 1.75rem;
+    }
+    
+    .min-vh-75 {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+    
+    .hero-illustration > i {
+        font-size: 150px !important;
+    }
+    
+    .floating-card {
+        width: 75px;
+        height: 75px;
+        font-size: 2rem;
+    }
+}
+
 @media (max-width: 768px) {
     .display-3 {
         font-size: 2.5rem;
     }
     
     .display-5 {
-        font-size: 2rem;
+        font-size: 1.85rem;
     }
     
     .display-6 {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
+    }
+    
+    .lead {
+        font-size: 1.1rem;
     }
     
     .workflow-arrow {
         display: none !important;
     }
     
+    .step-circle {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+    
     .hero-illustration > i {
-        font-size: 120px !important;
+        font-size: 100px !important;
     }
     
     .floating-card {
-        width: 70px;
-        height: 70px;
-        font-size: 2rem;
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .floating-card:nth-child(2) {
+        top: 5%;
+        right: 5%;
+    }
+
+    .floating-card:nth-child(3) {
+        top: 50%;
+        left: 5%;
+    }
+
+    .floating-card:nth-child(4) {
+        bottom: 5%;
+        right: 25%;
     }
     
     section {
         padding: 3rem 0;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-icon i {
+        font-size: 2.5rem;
+    }
+    
+    .feature-icon i {
+        font-size: 2.5rem;
+    }
+    
+    .benefit-icon i {
+        font-size: 2.5rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    .cta-card .card-body {
+        padding: 2.5rem 1.5rem !important;
+    }
+    
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .display-3 {
+        font-size: 2rem;
+    }
+    
+    .display-5 {
+        font-size: 1.5rem;
+    }
+    
+    .display-6 {
+        font-size: 1.25rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .hero-illustration {
+        padding: 1.5rem;
+    }
+    
+    .hero-illustration > i {
+        font-size: 80px !important;
+    }
+    
+    .floating-card {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+    
+    .step-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 1.75rem;
+    }
+    
+    .stat-card h3 {
+        font-size: 2rem;
+    }
+    
+    .stat-card p {
+        font-size: 0.85rem;
+    }
+    
+    section {
+        padding: 2.5rem 0;
+    }
+    
+    .btn-lg {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.95rem;
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .d-flex.gap-3 {
+        flex-direction: column;
+        gap: 0.5rem !important;
+    }
+    
+    .social-links a {
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        font-size: 0.9rem;
+    }
+    
+    .feature-icon i,
+    .benefit-icon i {
+        font-size: 2rem;
+    }
+    
+    .stat-icon i {
+        font-size: 2rem;
+    }
+    
+    .cta-card i {
+        font-size: 3rem !important;
+    }
+    
+    .cta-card .card-body {
+        padding: 2rem 1rem !important;
+    }
+    
+    .navbar-toggler {
+        padding: 0.5rem;
+        font-size: 1rem;
     }
 }
 
