@@ -46,6 +46,7 @@ FINAL-FIX-*.php
 *.txt
 *.TXT
 !README.md
+!robots.txt
 /docs/
 
 # Local Development
