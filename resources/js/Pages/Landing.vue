@@ -541,13 +541,39 @@ const scrollToSection = (sectionId) => {
 </template>
 
 <style scoped>
+/* Modern Color Palette */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
 /* Hero Section */
 .bg-gradient-primary {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-gradient-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.bg-gradient-primary > * {
+    position: relative;
+    z-index: 1;
 }
 
 .min-vh-75 {
-    min-height: 75vh;
+    min-height: 80vh;
 }
 
 .hero-illustration {
@@ -556,18 +582,35 @@ const scrollToSection = (sectionId) => {
     padding: 3rem;
 }
 
+.hero-illustration > i {
+    font-size: 200px !important;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
 .floating-card {
     position: absolute;
     background: white;
-    border-radius: 50%;
-    width: 80px;
-    height: 80px;
+    border-radius: 20px;
+    width: 90px;
+    height: 90px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
     animation: float 3s ease-in-out infinite;
-    font-size: 2rem;
+    font-size: 2.5rem;
+    backdrop-filter: blur(10px);
 }
 
 .floating-card:nth-child(2) {
@@ -586,19 +629,19 @@ const scrollToSection = (sectionId) => {
 }
 
 .floating-card.delay-1 {
-    animation-delay: 0.5s;
+    animation-delay: 0.7s;
 }
 
 .floating-card.delay-2 {
-    animation-delay: 1s;
+    animation-delay: 1.4s;
 }
 
 @keyframes float {
     0%, 100% {
-        transform: translateY(0);
+        transform: translateY(0) rotate(0deg);
     }
     50% {
-        transform: translateY(-20px);
+        transform: translateY(-25px) rotate(5deg);
     }
 }
 
@@ -610,7 +653,7 @@ const scrollToSection = (sectionId) => {
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(30px);
     }
     to {
         opacity: 1;
@@ -618,103 +661,293 @@ const scrollToSection = (sectionId) => {
     }
 }
 
-/* Cards */
+/* Modern Cards */
 .hover-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 16px;
+    overflow: hidden;
 }
 
 .hover-lift:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2) !important;
+}
+
+.hover-lift::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.hover-lift:hover::before {
+    transform: scaleX(1);
 }
 
 .feature-icon i {
-    font-size: 3rem;
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .benefit-icon i {
-    font-size: 2.5rem;
+    font-size: 3rem;
+    animation: bounce 2s infinite;
 }
 
-/* Statistics */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Statistics with Modern Design */
 .stat-card {
-    padding: 1rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
 }
 
 .stat-icon i {
-    font-size: 2.5rem;
+    font-size: 3rem;
+    opacity: 0.9;
 }
 
-/* Workflow */
+/* Workflow with Modern Step Design */
 .workflow-step {
     position: relative;
 }
 
 .step-circle {
-    width: 100px;
-    height: 100px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 2.5rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    font-size: 3rem;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.step-circle::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.workflow-step:hover .step-circle {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.workflow-step:hover .step-circle::before {
+    opacity: 0.3;
 }
 
 .workflow-arrow {
     position: absolute;
     top: 50%;
-    right: -30%;
+    right: -35%;
     transform: translateY(-50%);
-    font-size: 2rem;
+    font-size: 2.5rem;
     color: #667eea;
+    animation: arrowBounce 1.5s infinite;
 }
 
-/* CTA Card */
+@keyframes arrowBounce {
+    0%, 100% {
+        transform: translateY(-50%) translateX(0);
+    }
+    50% {
+        transform: translateY(-50%) translateX(10px);
+    }
+}
+
+/* CTA Card with Glass Effect */
 .cta-card {
-    background: white;
-    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Footer */
+.cta-card i {
+    animation: rocketBounce 2s infinite;
+}
+
+@keyframes rocketBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(-5deg);
+    }
+}
+
+/* Modern Button Styling */
+.btn-lg {
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-lg:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn-light {
+    background: white;
+    border: none;
+}
+
+.btn-outline-light {
+    border: 2px solid white;
+    background: transparent;
+}
+
+.btn-outline-light:hover {
+    background: white;
+    color: #667eea !important;
+}
+
+/* Navbar Enhancement */
+.navbar {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 80%;
+}
+
+/* Footer Enhancement */
+.footer {
+    background: #1a1a2e;
+}
+
+.footer a {
+    transition: all 0.3s ease;
+}
+
 .footer a:hover {
     color: white !important;
+    transform: translateX(5px);
 }
 
 .social-links a {
     display: inline-block;
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 50%;
     text-align: center;
-    line-height: 40px;
+    line-height: 45px;
     transition: all 0.3s ease;
+    border: 2px solid transparent;
 }
 
 .social-links a:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-3px);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: white;
+    transform: translateY(-5px) rotate(5deg);
 }
 
 .hover-text-white:hover {
     color: white !important;
 }
 
-/* Mobile Menu */
+/* Section Spacing */
+section {
+    padding: 5rem 0;
+}
+
+/* Typography Enhancement */
+.display-3, .display-5 {
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.lead {
+    font-size: 1.25rem;
+    line-height: 1.8;
+}
+
+/* Badge Enhancement */
+.badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* Mobile Menu Enhancement */
 @media (max-width: 991px) {
     .navbar-collapse {
         background: white;
-        padding: 1rem;
-        border-radius: 0.5rem;
+        padding: 1.5rem;
+        border-radius: 12px;
         margin-top: 1rem;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
     }
 }
 
-/* Responsive */
+/* Responsive Adjustments */
 @media (max-width: 768px) {
     .display-3 {
         font-size: 2.5rem;
@@ -731,5 +964,46 @@ const scrollToSection = (sectionId) => {
     .workflow-arrow {
         display: none !important;
     }
+    
+    .hero-illustration > i {
+        font-size: 120px !important;
+    }
+    
+    .floating-card {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+    
+    section {
+        padding: 3rem 0;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection Color */
+::selection {
+    background: #667eea;
+    color: white;
+}
+
+/* Loading Animation for Page */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.landing-page {
+    animation: fadeInUp 0.6s ease-out;
 }
 </style>

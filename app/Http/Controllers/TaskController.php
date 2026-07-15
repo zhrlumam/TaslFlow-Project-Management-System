@@ -156,6 +156,11 @@ class TaskController extends Controller
 
         $task->load(['project.category', 'assignedUser']);
 
+        // Add attachment URL if attachment exists
+        if ($task->attachment) {
+            $task->attachment_url = route('tasks.attachment', $task->uuid);
+        }
+
         return inertia('Tasks/Show', [
             'task' => $task
         ]);
@@ -178,6 +183,11 @@ class TaskController extends Controller
         $users = \App\Models\User::where('is_active', true)
             ->orderBy('name')
             ->get(['id', 'uuid', 'name', 'email']);
+
+        // Add attachment URL if attachment exists
+        if ($task->attachment) {
+            $task->attachment_url = route('tasks.attachment', $task->uuid);
+        }
 
         return inertia('Tasks/Edit', [
             'task' => $task->load(['project', 'assignedUser']),
@@ -316,5 +326,40 @@ class TaskController extends Controller
             'tasks' => $tasks,
             'filters' => $request->only(['search', 'sort_by', 'sort_order', 'per_page'])
         ]);
+    }
+
+    /**
+     * View PDF attachment inline (not download).
+     */
+    public function viewAttachment($uuid)
+    {
+        $task = Task::where('uuid', $uuid)->firstOrFail();
+        
+        Gate::authorize('view', $task);
+
+        if (!$task->attachment) {
+            abort(404, 'No attachment found for this task.');
+        }
+
+        $filePath = storage_path('app/public/' . $task->attachment);
+
+        if (!file_exists($filePath)) {
+            abort(404, 'Attachment file not found on server.');
+        }
+
+        // Get file contents
+        $fileContents = file_get_contents($filePath);
+        $fileName = basename($task->attachment);
+
+        // Return response with proper headers for inline display
+        return response($fileContents, 200)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="' . $fileName . '"')
+            ->header('Content-Transfer-Encoding', 'binary')
+            ->header('Accept-Ranges', 'bytes')
+            ->header('Cache-Control', 'public, must-revalidate, max-age=0')
+            ->header('Pragma', 'public')
+            ->header('Expires', 'Sat, 26 Jul 1997 05:00:00 GMT')
+            ->header('Last-Modified', gmdate('D, d M Y H:i:s') . ' GMT');
     }
 }

@@ -128,6 +128,11 @@ class ProjectController extends Controller
 
         $project->load(['category', 'creator']);
 
+        // Add attachment URL if attachment exists
+        if ($project->attachment) {
+            $project->attachment_url = route('projects.attachment', $project->uuid);
+        }
+
         // Load related tasks with pagination
         $tasks = $project->tasks()
             ->with(['assignedUser', 'project'])
@@ -151,6 +156,11 @@ class ProjectController extends Controller
         $categories = \App\Models\Category::where('is_active', true)
             ->orderBy('name')
             ->get(['id', 'uuid', 'name']);
+
+        // Add attachment URL if attachment exists
+        if ($project->attachment) {
+            $project->attachment_url = route('projects.attachment', $project->uuid);
+        }
 
         return inertia('Projects/Edit', [
             'project' => $project->load(['category', 'creator']),
@@ -252,5 +262,40 @@ class ProjectController extends Controller
             'projects' => $projects,
             'filters' => $request->only(['search', 'sort_by', 'sort_order', 'per_page'])
         ]);
+    }
+
+    /**
+     * View PDF attachment inline (not download).
+     */
+    public function viewAttachment($uuid)
+    {
+        $project = Project::where('uuid', $uuid)->firstOrFail();
+        
+        Gate::authorize('view', $project);
+
+        if (!$project->attachment) {
+            abort(404, 'No attachment found for this project.');
+        }
+
+        $filePath = storage_path('app/public/' . $project->attachment);
+
+        if (!file_exists($filePath)) {
+            abort(404, 'Attachment file not found on server.');
+        }
+
+        // Get file contents
+        $fileContents = file_get_contents($filePath);
+        $fileName = basename($project->attachment);
+
+        // Return response with proper headers for inline display
+        return response($fileContents, 200)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="' . $fileName . '"')
+            ->header('Content-Transfer-Encoding', 'binary')
+            ->header('Accept-Ranges', 'bytes')
+            ->header('Cache-Control', 'public, must-revalidate, max-age=0')
+            ->header('Pragma', 'public')
+            ->header('Expires', 'Sat, 26 Jul 1997 05:00:00 GMT')
+            ->header('Last-Modified', gmdate('D, d M Y H:i:s') . ' GMT');
     }
 }

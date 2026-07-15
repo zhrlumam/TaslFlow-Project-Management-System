@@ -18,6 +18,16 @@ const deleteProject = async () => {
         }
     })
 }
+
+const viewPdf = () => {
+    // Open in new tab - browser will handle inline display
+    const win = window.open(props.project.attachment_url, '_blank')
+    if (win) {
+        win.focus()
+    } else {
+        alert('Please allow popups for this website to view PDF')
+    }
+}
 </script>
 
 <template>
@@ -107,9 +117,20 @@ const deleteProject = async () => {
                             <tr v-if="project.attachment">
                                 <td class="fw-bold text-muted">Attachment:</td>
                                 <td>
-                                    <a :href="project.attachment_url" target="_blank" class="btn btn-sm btn-outline-danger">
+                                    <button 
+                                        @click="viewPdf" 
+                                        class="btn btn-sm btn-danger me-2"
+                                    >
                                         <i class="bi bi-file-pdf me-1"></i>
-                                        View PDF
+                                        Open in New Tab
+                                    </button>
+                                    <a 
+                                        :href="project.attachment_url" 
+                                        download 
+                                        class="btn btn-sm btn-outline-secondary"
+                                    >
+                                        <i class="bi bi-download me-1"></i>
+                                        Download
                                     </a>
                                 </td>
                             </tr>
@@ -142,6 +163,73 @@ const deleteProject = async () => {
                                 <td>{{ project.creator.name }} ({{ project.creator.email }})</td>
                             </tr>
                         </table>
+
+                        <!-- PDF Viewer Section -->
+                        <div v-if="project.attachment" class="mt-4">
+                            <h5 class="card-title mb-3">
+                                <i class="bi bi-file-pdf-fill text-danger me-2"></i>
+                                PDF Attachment
+                            </h5>
+                            <div class="pdf-viewer-container">
+                                <div class="pdf-viewer-header">
+                                    <span class="pdf-filename">
+                                        <i class="bi bi-paperclip me-2"></i>
+                                        {{ project.attachment.split('/').pop() || 'attachment.pdf' }}
+                                    </span>
+                                    <div class="pdf-actions">
+                                        <button 
+                                            @click="viewPdf" 
+                                            class="btn btn-sm btn-outline-light"
+                                            title="Open in new tab"
+                                        >
+                                            <i class="bi bi-box-arrow-up-right me-1"></i>
+                                            New Tab
+                                        </button>
+                                        <a 
+                                            :href="project.attachment_url" 
+                                            download 
+                                            class="btn btn-sm btn-outline-light"
+                                            title="Download PDF"
+                                        >
+                                            <i class="bi bi-download me-1"></i>
+                                            Download
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="pdf-viewer-body">
+                                    <object 
+                                        :data="project.attachment_url + '#toolbar=1&navpanes=1&scrollbar=1'" 
+                                        type="application/pdf"
+                                        class="pdf-object"
+                                    >
+                                        <div class="pdf-fallback">
+                                            <div class="text-center py-5">
+                                                <i class="bi bi-file-pdf" style="font-size: 64px; color: #dc3545;"></i>
+                                                <h5 class="mt-3">PDF Preview Not Available</h5>
+                                                <p class="text-muted mb-4">Your browser doesn't support inline PDF viewing.</p>
+                                                <div class="d-flex gap-2 justify-content-center">
+                                                    <button 
+                                                        @click="viewPdf" 
+                                                        class="btn btn-danger"
+                                                    >
+                                                        <i class="bi bi-box-arrow-up-right me-2"></i>
+                                                        Open in New Tab
+                                                    </button>
+                                                    <a 
+                                                        :href="project.attachment_url" 
+                                                        download 
+                                                        class="btn btn-outline-secondary"
+                                                    >
+                                                        <i class="bi bi-download me-2"></i>
+                                                        Download PDF
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </object>
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Metadata Section -->
                         <div v-if="project.metadata && Object.keys(project.metadata).length > 0" class="mt-4">
@@ -419,5 +507,97 @@ pre code {
     font-weight: 600;
     margin-bottom: 1rem;
     color: #2c3e50;
+}
+
+/* PDF Viewer Styling */
+.pdf-viewer-container {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pdf-viewer-header {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+}
+
+.pdf-filename {
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pdf-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.pdf-actions .btn {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+.pdf-actions .btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+}
+
+.pdf-viewer-body {
+    background: #525659;
+    padding: 0;
+    height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-object {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.pdf-fallback {
+    width: 100%;
+    height: 100%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-fallback .text-center {
+    max-width: 500px;
+}
+
+/* Responsive PDF viewer */
+@media (max-width: 768px) {
+    .pdf-viewer-body {
+        height: 400px;
+    }
+    
+    .pdf-viewer-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .pdf-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
 }
 </style>

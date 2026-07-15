@@ -166,10 +166,14 @@ class ProcessExcelImport implements ShouldQueue
             $categoryId = $cat->id;
         }
 
+        // Get current authenticated user as creator
+        $createdBy = auth()->id() ?? 1; // Fallback to admin user id
+
         \App\Models\Project::create([
             'name'        => $name,
             'description' => trim($row['Description'] ?? $row['description'] ?? ''),
             'category_id' => $categoryId,
+            'created_by'  => $createdBy,
             'start_date'  => $startDate,
             'end_date'    => $endDate,
             'is_active'   => $this->parseBool($row['Status'] ?? $row['is_active'] ?? 'Active'),
@@ -183,6 +187,7 @@ class ProcessExcelImport implements ShouldQueue
     {
         $title       = trim($row['Task Title'] ?? $row['title'] ?? '');
         $projectName = trim($row['Project'] ?? $row['project'] ?? '');
+        $assignedTo  = trim($row['Assigned To'] ?? $row['assigned_to'] ?? '');
 
         if (empty($title)) {
             throw new \Exception("Column 'Task Title' is required.");
@@ -190,23 +195,55 @@ class ProcessExcelImport implements ShouldQueue
         if (empty($projectName)) {
             throw new \Exception("Column 'Project' is required.");
         }
+        if (empty($assignedTo)) {
+            throw new \Exception("Column 'Assigned To' is required (use email or name).");
+        }
 
+        // Resolve project
         $project = \App\Models\Project::where('name', $projectName)->first();
         if (!$project) {
             throw new \Exception("Project '{$projectName}' not found.");
         }
 
+        // Resolve assigned user by email or name
+        $user = \App\Models\User::where('email', $assignedTo)
+            ->orWhere('name', $assignedTo)
+            ->first();
+        
+        if (!$user) {
+            throw new \Exception("User '{$assignedTo}' not found. Use email or name.");
+        }
+
+        // Validate deadline
         $deadline = trim($row['Deadline'] ?? $row['deadline'] ?? '');
-        if (!empty($deadline) && !$this->isValidDate($deadline)) {
+        if (empty($deadline)) {
+            throw new \Exception("Column 'Deadline' is required.");
+        }
+        if (!$this->isValidDate($deadline)) {
             throw new \Exception("'Deadline' has invalid format (expected Y-m-d): {$deadline}");
         }
 
+        // Create task with all required fields
         \App\Models\Task::create([
-            'title'       => $title,
             'project_id'  => $project->id,
+            'assigned_to' => $user->id,
+            'title'       => $title,
             'description' => trim($row['Description'] ?? $row['description'] ?? ''),
-            'deadline'    => !empty($deadline) ? $deadline : null,
+            'deadline'    => $deadline,
             'completed'   => $this->parseBool($row['Completed'] ?? $row['completed'] ?? 'Pending'),
+            // Historical snapshots
+            'project_snapshot' => [
+                'id' => $project->id,
+                'uuid' => $project->uuid,
+                'name' => $project->name,
+                'category_name' => $project->category->name ?? null,
+            ],
+            'assigned_snapshot' => [
+                'id' => $user->id,
+                'uuid' => $user->uuid,
+                'name' => $user->name,
+                'email' => $user->email,
+            ],
         ]);
     }
 

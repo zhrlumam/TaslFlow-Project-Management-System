@@ -168,6 +168,99 @@ class ExcelJobController extends Controller
     }
 
     /**
+     * Download Excel import template.
+     */
+    public function downloadTemplate(Request $request, string $type)
+    {
+        $this->authorizeExcelImport($request);
+
+        // Validate type
+        if (!in_array($type, ['Category', 'Project', 'Task'])) {
+            abort(404, 'Invalid template type');
+        }
+
+        $templates = [
+            'Category' => [
+                'filename' => 'Category_Import_Template.xlsx',
+                'headers' => ['Name', 'Description', 'Status'],
+                'sample' => [
+                    ['Web Development', 'Website and web application projects', 'Active'],
+                    ['Mobile App', 'Mobile application development', 'Active'],
+                    ['Marketing', 'Marketing campaigns and content', 'Active'],
+                ]
+            ],
+            'Project' => [
+                'filename' => 'Project_Import_Template.xlsx',
+                'headers' => ['Project Name', 'Description', 'Category', 'Start Date', 'End Date', 'Status'],
+                'sample' => [
+                    ['Company Website', 'Build new company website', 'Web Development', '2026-01-01', '2026-12-31', 'Active'],
+                    ['Mobile App V2', 'Version 2 of mobile app', 'Mobile App', '2026-02-01', '2026-11-30', 'Active'],
+                    ['SEO Campaign', 'Improve SEO ranking', 'Marketing', '2026-03-01', '2026-09-30', 'Active'],
+                ]
+            ],
+            'Task' => [
+                'filename' => 'Task_Import_Template.xlsx',
+                'headers' => ['Task Title', 'Description', 'Project', 'Assigned To', 'Deadline', 'Completed'],
+                'sample' => [
+                    ['Design Homepage', 'Create homepage design mockup', 'Company Website', 'admin@taskflow.com', '2026-08-01', 'Pending'],
+                    ['Setup Database', 'Configure production database', 'Company Website', 'manager@taskflow.com', '2026-07-20', 'Pending'],
+                    ['Create Login Screen', 'Design and implement login', 'Mobile App V2', 'staff@taskflow.com', '2026-08-15', 'Pending'],
+                ]
+            ]
+        ];
+
+        $template = $templates[$type];
+
+        // Create spreadsheet
+        $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        // Set headers with styling
+        $headerStyle = [
+            'font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
+            'fill' => ['fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID, 'startColor' => ['rgb' => '4472C4']],
+            'alignment' => ['horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER],
+        ];
+
+        $col = 'A';
+        foreach ($template['headers'] as $header) {
+            $sheet->setCellValue($col . '1', $header);
+            $sheet->getStyle($col . '1')->applyFromArray($headerStyle);
+            $sheet->getColumnDimension($col)->setWidth(20);
+            $col++;
+        }
+
+        // Add sample data
+        $row = 2;
+        foreach ($template['sample'] as $data) {
+            $col = 'A';
+            foreach ($data as $value) {
+                $sheet->setCellValue($col . $row, $value);
+                $col++;
+            }
+            $row++;
+        }
+
+        // Auto-size columns
+        foreach (range('A', $col) as $columnID) {
+            $sheet->getColumnDimension($columnID)->setAutoSize(true);
+        }
+
+        // Create writer
+        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+
+        // Output to browser
+        $filename = $template['filename'];
+        
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Cache-Control: max-age=0');
+
+        $writer->save('php://output');
+        exit;
+    }
+
+    /**
      * Authorize report-view access.
      * Permission-based: Administrator has this permission via seeder
      */

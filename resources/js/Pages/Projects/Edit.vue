@@ -44,8 +44,11 @@ const handleFileChange = (event) => {
 }
 
 const submit = () => {
-    form.post(route('projects.update', props.project.uuid), {
-        _method: 'PUT',
+    form.transform((data) => ({
+        ...data,
+        _method: 'PUT'
+    })).post(route('projects.update', props.project.uuid), {
+        forceFormData: true,
         onSuccess: () => {
             showSuccessToast('Project updated successfully!')
         },

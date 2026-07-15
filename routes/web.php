@@ -54,12 +54,14 @@ Route::middleware('auth')->group(function () {
     // Project Management
     Route::get('/projects/trashed', [ProjectController::class, 'trashed'])->name('projects.trashed');
     Route::post('/projects/{uuid}/restore', [ProjectController::class, 'restore'])->name('projects.restore');
+    Route::get('/projects/{uuid}/attachment', [ProjectController::class, 'viewAttachment'])->name('projects.attachment');
     Route::resource('projects', ProjectController::class);
 
     // Task Management
     Route::get('/tasks/trashed', [TaskController::class, 'trashed'])->name('tasks.trashed');
     Route::post('/tasks/{uuid}/restore', [TaskController::class, 'restore'])->name('tasks.restore');
     Route::post('/tasks/{task}/complete', [TaskController::class, 'complete'])->name('tasks.complete');
+    Route::get('/tasks/{uuid}/attachment', [TaskController::class, 'viewAttachment'])->name('tasks.attachment');
     Route::resource('tasks', TaskController::class);
 
     // Audit Trail (Administrator + Manager)
@@ -81,6 +83,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/excel-jobs/list', [ExcelJobController::class, 'jobsList'])->name('excel-jobs.list');
     Route::get('/excel-jobs/{uuid}/status', [ExcelJobController::class, 'status'])->name('excel-jobs.status');
     Route::get('/excel-jobs/{uuid}/download', [ExcelJobController::class, 'download'])->name('excel-jobs.download');
+    Route::get('/excel-jobs/template/{type}', [ExcelJobController::class, 'downloadTemplate'])->name('excel-jobs.template');
 });
 
 require __DIR__.'/auth.php';

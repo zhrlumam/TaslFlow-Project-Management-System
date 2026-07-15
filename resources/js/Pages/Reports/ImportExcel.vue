@@ -89,22 +89,9 @@ const submitImport = () => {
 }
 
 // ── Template download ─────────────────────────────────────
-const templates = {
-    Category: [['Name', 'Description', 'Status'], ['Electronics', 'Electronic items', 'Active']],
-    Project:  [['Project Name', 'Category', 'Description', 'Start Date', 'End Date', 'Status'], ['Website Redesign', 'IT', 'Redesign project', '2026-01-01', '2026-06-30', 'Active']],
-    Task:     [['Task Title', 'Project', 'Description', 'Deadline', 'Completed'], ['Fix Login Bug', 'Website Redesign', 'Fix auth issue', '2026-02-15', 'Pending']],
-}
-
 const downloadTemplate = () => {
-    const rows  = templates[selectedModel.value] || []
-    const csv   = rows.map(r => r.join(',')).join('\n')
-    const blob  = new Blob([csv], { type: 'text/csv' })
-    const url   = URL.createObjectURL(blob)
-    const a     = document.createElement('a')
-    a.href      = url
-    a.download  = `${selectedModel.value.toLowerCase()}_template.csv`
-    a.click()
-    URL.revokeObjectURL(url)
+    // Use backend route for proper Excel template
+    window.location.href = route('excel-jobs.template', { type: selectedModel.value })
 }
 
 // ── Job History ───────────────────────────────────────────

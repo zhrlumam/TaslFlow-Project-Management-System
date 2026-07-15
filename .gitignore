@@ -40,6 +40,14 @@ FINAL-FIX-*.php
 *-REPORT.md
 *-SUMMARY.md
 
+# Exclude ALL documentation files
+*.md
+*.MD
+*.txt
+*.TXT
+!README.md
+/docs/
+
 # Local Development
 /php85/
 composer.phar
