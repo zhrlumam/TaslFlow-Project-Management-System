@@ -356,19 +356,22 @@ const scrollToSection = (sectionId) => {
                     <h2 class="display-5 fw-bold mb-3">How It Works</h2>
                     <p class="lead text-muted">Workflow sederhana untuk produktivitas maksimal</p>
                 </div>
-                <div class="row g-4 align-items-center justify-content-center">
-                    <div v-for="(step, index) in workflow" :key="index" class="col-6 col-md-3 col-lg-2">
-                        <div class="workflow-step text-center">
-                            <div class="step-circle mb-3 mx-auto">
-                                <i :class="step.icon"></i>
+                <div class="row g-4 justify-content-center">
+                    <template v-for="(step, index) in workflow" :key="index">
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <div class="workflow-step text-center">
+                                <div class="step-circle mb-3 mx-auto">
+                                    <i :class="step.icon"></i>
+                                </div>
+                                <div class="step-number badge bg-primary mb-2">Step {{ step.step }}</div>
+                                <h6 class="fw-bold">{{ step.title }}</h6>
                             </div>
-                            <div class="step-number badge bg-primary mb-2">Step {{ step.step }}</div>
-                            <h6 class="fw-bold">{{ step.title }}</h6>
                         </div>
-                        <div v-if="index < workflow.length - 1" class="workflow-arrow d-none d-md-block">
-                            <i class="bi bi-arrow-right"></i>
+                        <!-- Arrow between steps (desktop only) -->
+                        <div v-if="index < workflow.length - 1" class="col-auto d-none d-lg-flex align-items-center workflow-arrow-col">
+                            <i class="bi bi-arrow-right text-primary workflow-arrow-icon"></i>
                         </div>
-                    </div>
+                    </template>
                 </div>
             </div>
         </section>
@@ -770,22 +773,23 @@ const scrollToSection = (sectionId) => {
     opacity: 0.3;
 }
 
-.workflow-arrow {
-    position: absolute;
-    top: 50%;
-    right: -35%;
-    transform: translateY(-50%);
+/* Workflow Arrow - Fixed positioning */
+.workflow-arrow-col {
+    padding: 0 !important;
+    max-width: 50px;
+}
+
+.workflow-arrow-icon {
     font-size: 2.5rem;
-    color: #667eea;
     animation: arrowBounce 1.5s infinite;
 }
 
 @keyframes arrowBounce {
     0%, 100% {
-        transform: translateY(-50%) translateX(0);
+        transform: translateX(0);
     }
     50% {
-        transform: translateY(-50%) translateX(10px);
+        transform: translateX(10px);
     }
 }
 
@@ -1000,10 +1004,6 @@ section {
     
     .lead {
         font-size: 1.1rem;
-    }
-    
-    .workflow-arrow {
-        display: none !important;
     }
     
     .step-circle {
